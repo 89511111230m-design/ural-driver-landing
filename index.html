@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Водитель на грузовик «Урал» — вахта, 209 000 ₽ в месяц</title>
+<meta name="description" content="Служба набора водителей: водитель на грузовик «Урал», работа вахтой, 209 000 ₽ в месяц + командировочные, оплата проезда, официальное оформление. Оставьте заявку.">
+<link rel="preload" as="image" href="img/hero.webp" type="image/webp" imagesrcset="img/hero-800.webp 800w, img/hero.webp 1280w" imagesizes="100vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f172a; --card:#172033; --line:#2b3a52;
+  --text:#f1f5f9; --muted:#a8b4c7;
+  --orange:#f97316; --orange2:#fb923c; --orange-d:#ea580c;
+  --light:#f6f7f9; --ink:#0f172a; --ink-muted:#475569;
+  --ok:#22c55e; --err:#dc2626;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--light);color:var(--ink);line-height:1.5}
+a{color:inherit}
+svg{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.94);backdrop-filter:blur(8px);color:var(--text);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;text-decoration:none}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:var(--orange);display:grid;place-items:center;flex:none}
+.top .tel-link{font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);padding:9px 14px;border-radius:999px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:14px 24px;border-radius:14px;border:0;font:inherit;font-weight:700;font-size:18px;text-decoration:none;cursor:pointer;transition:transform .08s ease,background .15s ease;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 10px 24px -10px rgba(249,115,22,.7)}
+.btn-primary:hover{background:var(--orange-d)}
+.btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--muted)}
+.btn-dark{background:var(--bg);color:#fff}
+.btn-block{width:100%}
+
+/* HERO with photo background (image is preloaded in <head>) */
+.hero{position:relative;isolation:isolate;background-color:#0f172a;color:var(--text);padding:28px 0 30px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-1}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:72% 60%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.62) 0%,rgba(15,23,42,.74) 45%,rgba(15,23,42,.55) 70%,rgba(15,23,42,.9) 100%)}
+.btn-ghost.photo-btn{background:rgba(15,23,42,.5);backdrop-filter:blur(4px);border-color:rgba(255,255,255,.35)}
+h1,.hero .lead,.hero-note,.bullets li{text-shadow:0 2px 12px rgba(0,0,0,.55)}
+/* photo tiles */
+.photos{display:grid;gap:12px;margin-bottom:18px}
+.photo{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:#1e293b;aspect-ratio:16/10}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;color:#fff;font-weight:700;font-size:16px;background:linear-gradient(180deg,transparent,rgba(15,23,42,.85))}
+.hero-grid{display:grid;gap:22px}
+@media (max-width:759px){
+  .hero{padding-bottom:0}
+  .hero-bg{position:relative;height:230px;margin:4px -18px 22px;overflow:hidden}
+  .hero-bg img{object-position:80% 60%}
+  .hero-bg::after{background:linear-gradient(180deg,#0f172a 0%,rgba(15,23,42,.25) 16%,rgba(15,23,42,0) 32%,rgba(15,23,42,0) 80%,rgba(15,23,42,.55) 100%)}
+}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--orange2);background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.35);padding:6px 12px;border-radius:999px}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--orange);display:inline-block}
+h1{font-size:34px;line-height:1.12;margin:14px 0 16px;font-weight:800;letter-spacing:-.01em}
+h1 span{color:var(--orange2)}
+.salary{display:inline-block;background:linear-gradient(135deg,rgba(249,115,22,.18),rgba(249,115,22,.05));border:1px solid rgba(249,115,22,.45);border-radius:var(--r);padding:14px 18px;margin-bottom:16px}
+.salary small{display:block;color:var(--orange2);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.salary b{display:block;font-size:36px;line-height:1.1;font-weight:800;color:#fff;white-space:nowrap}
+.salary b em{font-style:normal;font-size:18px;font-weight:600;color:var(--muted)}
+.salary .plus{display:block;margin-top:6px;font-size:16px;font-weight:600;color:#ffe3cc}
+.bullets{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.bullets li{display:flex;gap:10px;align-items:flex-start;font-size:16px;color:#e2e8f0}
+.bullets li svg{flex:none;margin-top:3px;color:var(--orange2)}
+.cta-row{display:grid;gap:10px}
+.hero-note{margin-top:14px;font-size:13px;color:var(--muted)}
+
+section{padding:44px 0}
+h2{font-size:26px;line-height:1.2;margin:0 0 20px;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--ink-muted);margin:-12px 0 22px}
+.cards{display:grid;gap:12px}
+.card{background:#fff;border:1px solid #e5e9f0;border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card .ic{flex:none;width:44px;height:44px;border-radius:12px;background:#fff3ea;display:grid;place-items:center;color:var(--orange-d)}
+.card h3{margin:0 0 4px;font-size:17px;font-weight:700}
+.card p{margin:0;color:var(--ink-muted);font-size:15px}
+.card.accent{border-color:rgba(249,115,22,.5);background:#fffaf6}
+
+.dark{background:var(--bg);color:var(--text)}
+.dark .card{background:var(--card);border-color:var(--line);box-shadow:none}
+.dark .card p{color:var(--muted)}
+.honest{margin-top:16px;border-left:4px solid var(--orange);background:rgba(249,115,22,.08);padding:14px 16px;border-radius:0 12px 12px 0;color:var(--text);font-size:15px}
+
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{background:#fff;border:1px solid #e5e9f0;border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:flex-start}
+.step .num{counter-increment:s;flex:none;width:44px;height:44px;border-radius:50%;background:var(--bg);color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center}
+.step .num::before{content:counter(s)}
+.step h3{margin:0 0 4px;font-size:17px}
+.step p{margin:0;color:var(--ink-muted);font-size:15px}
+
+.form-sec{background:linear-gradient(180deg,#f6f7f9,#eef1f6)}
+.form-grid{display:grid;gap:20px}
+.form-card{background:#fff;scroll-margin-top:70px;border:1px solid #e5e9f0;border-radius:22px;padding:22px 18px;box-shadow:0 20px 40px -28px rgba(15,23,42,.35)}
+.field{margin-bottom:16px}
+label.lbl{display:block;font-weight:600;font-size:15px;margin-bottom:7px}
+input[type=text],input[type=tel],input[type=number]{width:100%;min-height:54px;border:1.5px solid #d3dae5;border-radius:12px;padding:12px 14px;font:inherit;font-size:17px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(249,115,22,.15)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:54px;border:1.5px solid #d3dae5;border-radius:12px;font-weight:600;font-size:16px;cursor:pointer;background:#fff}
+.seg input:checked+label{border-color:var(--orange);background:#fff3ea;color:var(--orange-d)}
+.seg input:focus-visible+label{box-shadow:0 0 0 4px rgba(249,115,22,.15)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink-muted);cursor:pointer}
+.check input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--orange)}
+.err{display:none;color:var(--err);font-size:13px;margin-top:6px}
+.invalid input[type=text],.invalid input[type=tel],.invalid input[type=number]{border-color:var(--err)}
+.invalid .err{display:block}
+.check.invalid + .err{display:block}
+.form-foot{font-size:13px;color:var(--ink-muted);text-align:center;margin:12px 0 0}
+
+.success{display:none;text-align:center}
+.success.show{display:block}
+.form-hide{display:none}
+.success .ok-ic{width:64px;height:64px;border-radius:50%;background:#e8f8ee;color:var(--ok);display:grid;place-items:center;margin:0 auto 12px}
+.success h3{font-size:22px;margin:0 0 8px}
+.app-no{margin:14px auto;background:var(--bg);color:#fff;border-radius:16px;padding:14px 16px}
+.app-no small{display:block;color:var(--muted);font-size:13px}
+.app-no b{display:block;font-size:28px;letter-spacing:.04em;color:var(--orange2)}
+.app-no p{margin:6px 0 0;font-size:14px;color:#dbe2ee}
+.msg-box{text-align:left;margin:14px 0;border:1px dashed #c9d2df;border-radius:14px;background:#f8fafc;padding:12px 14px}
+.msg-box small{display:block;color:var(--ink-muted);font-size:13px;margin-bottom:6px}
+.msg-box pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:15px}
+.copy-status{font-size:15px;font-weight:600;color:#15803d;margin:10px 0 14px}
+.copy-status.warn{color:#b45309}
+.success .btns{display:grid;gap:10px}
+.link-btn{background:none;border:0;color:var(--ink-muted);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;margin-top:12px;min-height:44px}
+
+details{background:#fff;border:1px solid #e5e9f0;border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.5px solid var(--orange);border-bottom:2.5px solid var(--orange);transform:rotate(45deg);transition:transform .2s;margin-top:-4px}
+details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+details p{margin:0;padding:0 18px 18px;color:var(--ink-muted)}
+
+footer{background:var(--bg);color:var(--muted);padding:28px 0 calc(96px + env(safe-area-inset-bottom));font-size:14px}
+footer b{color:#fff;display:block;font-size:16px;margin-bottom:6px}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid #e5e9f0;transform:translateY(110%);transition:transform .25s ease}
+.sticky.show{transform:none}
+.sticky .btn{min-height:54px;width:100%}
+
+@media (min-width:760px){
+  .hero{padding:80px 0 88px}
+  .hero-grid{grid-template-columns:1fr;max-width:1100px}
+  .hero-grid>div{max-width:620px}
+  .hero-bg img{object-position:center 55%}
+  .hero-bg::after{background:linear-gradient(90deg,rgba(15,23,42,.93) 0%,rgba(15,23,42,.78) 36%,rgba(15,23,42,.22) 62%,rgba(15,23,42,.05) 100%),linear-gradient(180deg,rgba(15,23,42,.15),rgba(15,23,42,.3))}
+  .photos{grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+  h1{font-size:48px}
+  .salary b{font-size:44px}
+  .cta-row{grid-template-columns:auto auto;justify-content:start}
+  .cards{grid-template-columns:repeat(2,1fr);gap:16px}
+  .cards.three{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr);gap:16px}
+  .form-grid{grid-template-columns:1fr 1.05fr;align-items:start;gap:40px}
+  h2{font-size:32px}
+  section{padding:64px 0}
+  footer{padding-bottom:32px}
+  .sticky{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2z"/><path d="M13 10h4l4 4v2h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      </span>
+      Служба набора водителей
+    </a>
+    <a class="tel-link" href="#form">Заявка</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag"><i></i>Открыт набор водителей</span>
+        <h1>Водитель на грузовик <span>«Урал»</span> — работа вахтой</h1>
+        <div class="salary">
+          <small>Высокая зарплата</small>
+          <b>209 000 ₽ <em>в месяц</em></b>
+          <span class="plus">+ командировочные сверх зарплаты</span>
+        </div>
+    <div class="hero-bg" aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="img/hero-800.webp 800w, img/hero.webp 1280w" sizes="100vw">
+        <img src="img/hero.jpg" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+        <ul class="bullets">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Оплата проезда до места работы и обратно</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Официальное оформление</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Обучение работе с БПЛА (беспилотниками)</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#form">Оставить заявку</a>
+          <a class="btn btn-ghost photo-btn js-max" href="https://max.ru/u/f9LHodD0cOLHgek9lhq63GMicZc2GVUnslL9OxLKlUaR3Yf7iNMyN6uOAd8" target="_blank" rel="noopener">Написать в MAX</a>
+        </div>
+        <p class="hero-note">Работодатель, место работы, задачи и условия договора вам подробно расскажут до оформления.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section id="offer">
+    <div class="wrap">
+      <h2>Что предлагаем</h2>
+      <div class="photos">
+        <figure class="photo">
+          <picture>
+            <source type="image/webp" srcset="img/driver.webp">
+            <img src="img/driver.jpg" alt="Водитель в рабочей куртке и сигнальном жилете у кабины грузовика «Урал» в зимнем лесу" width="1000" height="750" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <figure class="photo">
+          <picture>
+            <source type="image/webp" srcset="img/drone.webp">
+            <img src="img/drone.jpg" alt="Работник лесной службы управляет квадрокоптером в заснеженном сосновом лесу" width="1000" height="750" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Обучение работе с БПЛА в лесу</figcaption>
+        </figure>
+        <figure class="photo">
+          <picture>
+            <source type="image/webp" srcset="img/cab.webp">
+            <img src="img/cab.jpg" alt="Вид из кабины грузовика на заснеженную лесную дорогу" width="1000" height="750" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+      </div>
+      <div class="cards three">
+        <div class="card accent">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+          <div><h3>Высокая зарплата — 209 000 ₽ в месяц</h3><p>Зарплата за работу водителем на грузовике «Урал».</p></div>
+        </div>
+        <div class="card accent">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5h4.5a1.75 1.75 0 0 1 0 3.5H10a1.75 1.75 0 0 0 0 3.5h5"/></svg></div>
+          <div><h3>Командировочные</h3><p>Выплачиваются сверх зарплаты 209 000 ₽ в месяц.</p></div>
+        </div>
+        <div class="card accent">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></div>
+          <div><h3>Оплата проезда</h3><p>Проезд до места работы и обратно оплачивается.</p></div>
+        </div>
+        <div class="card">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          <div><h3>Работа вахтой</h3><p>График вахты работодатель расскажет при звонке.</p></div>
+        </div>
+        <div class="card">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div>
+          <div><h3>Официальное оформление</h3></div>
+        </div>
+        <div class="card">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M5 5l3 3M19 5l-3 3M5 19l3-3M19 19l-3 3"/><circle cx="4" cy="4" r="2"/><circle cx="20" cy="4" r="2"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="20" r="2"/></svg></div>
+          <div><h3>Обучение работе с БПЛА</h3><p>Обучение работе с беспилотниками для работы в лесу.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO -->
+  <section id="who" class="dark">
+    <div class="wrap">
+      <h2>Кого ищем</h2>
+      <div class="cards three">
+        <div class="card">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          <div><h3>Возраст от 18 до 65 лет</h3></div>
+        </div>
+        <div class="card">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div><h3>Без активных судимостей</h3></div>
+        </div>
+        <div class="card">
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-4 4 8 2-4h6"/></svg></div>
+          <div><h3>Без ограничений по здоровью</h3><p>Особых требований к здоровью нет.</p></div>
+        </div>
+      </div>
+      <div class="honest">Работодатель, место работы, задачи и условия договора вам подробно расскажут до оформления.</div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap">
+      <h2>Как это работает</h2>
+      <div class="steps">
+        <div class="step"><div class="num"></div><div><h3>Заявка</h3><p>Заполняете короткую форму на этой странице — это займёт меньше минуты.</p></div></div>
+        <div class="step"><div class="num"></div><div><h3>Звонок работодателя</h3><p>Работодатель связывается с вами и подробно отвечает на вопросы.</p></div></div>
+        <div class="step"><div class="num"></div><div><h3>Оформление</h3><p>Если условия вам подходят — официальное оформление.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section id="form" class="form-sec">
+    <div class="wrap form-grid">
+      <div>
+        <h2>Оставьте заявку</h2>
+        <p class="sub">Заполните форму — и отправьте заявку нам в MAX. Работодатель свяжется с вами.</p>
+        <div class="salary" style="background:var(--bg);border-color:var(--bg)">
+          <small>Высокая зарплата</small>
+          <b>209 000 ₽ <em>в месяц</em></b>
+          <span class="plus">+ командировочные сверх зарплаты</span>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form id="lead-form" novalidate>
+          <div class="field">
+            <label class="lbl" for="f-name">Имя</label>
+            <input id="f-name" name="name" type="text" autocomplete="given-name" placeholder="Как к вам обращаться">
+            <div class="err">Укажите имя</div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-phone">Телефон</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+            <div class="err">Укажите номер телефона полностью</div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label class="lbl" for="f-age">Возраст</label>
+              <input id="f-age" name="age" type="number" inputmode="numeric" min="16" max="99" placeholder="Например, 35">
+              <div class="err">Укажите возраст</div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="f-city">Город</label>
+              <input id="f-city" name="city" type="text" autocomplete="address-level2" placeholder="Ваш город">
+              <div class="err">Укажите город</div>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl">Есть права кат. C?</span>
+            <div class="seg" role="radiogroup" aria-label="Есть права категории C">
+              <input type="radio" name="catc" id="c-yes" value="Да"><label for="c-yes">Да</label>
+              <input type="radio" name="catc" id="c-no" value="Нет"><label for="c-no">Нет</label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="check" id="consent-wrap">
+              <input type="checkbox" id="f-consent" name="consent">
+              <span>Я согласен(на) на обработку персональных данных и на передачу заявки работодателю.</span>
+            </label>
+            <div class="err">Нужно согласие на обработку персональных данных</div>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Отправить заявку</button>
+          <p class="form-foot">После отправки вы получите номер заявки.</p>
+        </form>
+
+        <div class="success" id="success" aria-live="polite">
+          <div class="ok-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+          <h3>Заявка сформирована</h3>
+          <div class="app-no">
+            <small>Ваш номер заявки</small>
+            <b id="app-no">ВУ-000000-0000</b>
+            <p>Назовите его при звонке работодателю.</p>
+          </div>
+          <p class="copy-status" id="copy-status"></p>
+          <div class="msg-box">
+            <small>Текст заявки для MAX:</small>
+            <pre id="msg-text"></pre>
+          </div>
+          <div class="btns">
+            <a class="btn btn-primary js-max" id="go-max" href="https://max.ru/u/f9LHodD0cOLHgek9lhq63GMicZc2GVUnslL9OxLKlUaR3Yf7iNMyN6uOAd8" target="_blank" rel="noopener">Открыть MAX и отправить заявку</a>
+            <button class="btn btn-dark" type="button" id="copy-again">Скопировать заявку ещё раз</button>
+          </div>
+          <button class="link-btn" type="button" id="new-lead">Заполнить новую заявку</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <h2>Частые вопросы</h2>
+      <details>
+        <summary>Какая зарплата?</summary>
+        <p>209 000 ₽ в месяц, плюс командировочные сверх зарплаты. Также оплачивается проезд до места работы и обратно.</p>
+      </details>
+      <details>
+        <summary>Какой график вахты?</summary>
+        <p>График вахты работодатель расскажет при звонке.</p>
+      </details>
+      <details>
+        <summary>Кто может откликнуться?</summary>
+        <p>Кандидаты от 18 до 65 лет, без активных судимостей. Ограничений по здоровью нет.</p>
+      </details>
+      <details>
+        <summary>Что будет после заявки?</summary>
+        <p>Работодатель свяжется с вами. Работодатель, место работы, задачи и условия договора вам подробно расскажут до оформления.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Служба набора водителей</b>
+    <div>Помогаем кандидатам найти работу водителем. Мы не являемся работодателем: решение об оформлении принимает работодатель.</div>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn btn-primary" href="#form">Оставить заявку</a></div>
+
+<script>
+/* ===== НАСТРОЙКА: ссылка на MAX (замените REPLACE_ME) ===== */
+const MAX_LINK = 'https://max.ru/u/f9LHodD0cOLHgek9lhq63GMicZc2GVUnslL9OxLKlUaR3Yf7iNMyN6uOAd8';
+/* ========================================================= */
+
+(function () {
+  document.querySelectorAll('.js-max').forEach(function (a) { a.href = MAX_LINK; });
+
+  // Phone mask +7 (XXX) XXX-XX-XX
+  var phone = document.getElementById('f-phone');
+  function fmtPhone(v) {
+    var d = v.replace(/\D/g, '');
+    // national part = 10 digits; drop any leading country code 7/8 (even duplicated, e.g. "+7 (" prefix + pasted "+7 9xx")
+    while (d.length && (d[0] === '7' || d[0] === '8')) d = d.slice(1);
+    d = '7' + d.slice(0, 10);
+    var p = d.slice(1);
+    var out = '+7';
+    if (p.length) out += ' (' + p.slice(0, 3);
+    if (p.length >= 3) out += ') ' + p.slice(3, 6);
+    if (p.length >= 6) out += '-' + p.slice(6, 8);
+    if (p.length >= 8) out += '-' + p.slice(8, 10);
+    return out;
+  }
+  phone.addEventListener('input', function () { phone.value = fmtPhone(phone.value); });
+  phone.addEventListener('focus', function () { if (!phone.value) phone.value = '+7 ('; });
+
+  var form = document.getElementById('lead-form');
+  var success = document.getElementById('success');
+
+  function setInvalid(el, bad) {
+    var f = el.closest('.field');
+    if (f) f.classList.toggle('invalid', bad);
+    el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+  }
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function makeAppNumber(d) {
+    var rnd = Math.floor(Math.random() * 10000);
+    return 'ВУ-' + String(d.getFullYear()).slice(-2) + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + String(rnd).padStart(4, '0');
+  }
+  function fmtDateTime(d) {
+    return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  var lastMessage = '';
+  var statusEl = document.getElementById('copy-status');
+  function showCopyResult(ok) {
+    statusEl.classList.toggle('warn', !ok);
+    statusEl.textContent = ok
+      ? 'Скопировали заявку — отправьте её нам в MAX'
+      : 'Не удалось скопировать автоматически — скопируйте текст заявки ниже и отправьте его нам в MAX';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('f-name');
+    var age = document.getElementById('f-age');
+    var city = document.getElementById('f-city');
+    var consent = document.getElementById('f-consent');
+    var consentWrap = document.getElementById('consent-wrap');
+
+    var digits = phone.value.replace(/\D/g, '');
+    var checks = [
+      [name, name.value.trim().length >= 2],
+      [phone, digits.length === 11],
+      [age, /^\d{1,2}$/.test(age.value.trim()) && +age.value >= 16],
+      [city, city.value.trim().length >= 2]
+    ];
+    var firstBad = null;
+    checks.forEach(function (c) { setInvalid(c[0], !c[1]); if (!c[1] && !firstBad) firstBad = c[0]; });
+    consentWrap.classList.toggle('invalid', !consent.checked);
+    if (!consent.checked && !firstBad) firstBad = consent;
+    if (firstBad) { firstBad.focus({ preventScroll: true }); firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+
+    var catcEl = form.querySelector('input[name=catc]:checked');
+    var now = new Date();
+    var appNo = makeAppNumber(now);
+    lastMessage = [
+      'Заявка № ' + appNo,
+      'Дата и время: ' + fmtDateTime(now),
+      'Вакансия: водитель на грузовик «Урал», вахта',
+      'Имя: ' + name.value.trim(),
+      'Телефон: ' + fmtPhone(phone.value),
+      'Возраст: ' + age.value.trim(),
+      'Город: ' + city.value.trim(),
+      'Права кат. C: ' + (catcEl ? catcEl.value : 'Не указано')
+    ].join('\n');
+
+    document.getElementById('app-no').textContent = appNo;
+    document.getElementById('msg-text').textContent = lastMessage;
+    form.classList.add('form-hide');
+    success.classList.add('show');
+    success.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    copyText(lastMessage).then(showCopyResult);
+  });
+
+  document.getElementById('copy-again').addEventListener('click', function () {
+    copyText(lastMessage).then(showCopyResult);
+  });
+
+  document.getElementById('new-lead').addEventListener('click', function () {
+    form.reset();
+    form.classList.remove('form-hide');
+    success.classList.remove('show');
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Sticky CTA on mobile: visible after hero, hidden near form / after submit
+  var sticky = document.getElementById('sticky');
+  var hero = document.querySelector('.hero');
+  var formSec = document.getElementById('form');
+  if ('IntersectionObserver' in window) {
+    var heroOut = false, formIn = false;
+    function upd() { sticky.classList.toggle('show', heroOut && !formIn && !success.classList.contains('show')); }
+    new IntersectionObserver(function (en) { heroOut = !en[0].isIntersecting; upd(); }, { threshold: 0.1 }).observe(hero);
+    new IntersectionObserver(function (en) { formIn = en[0].isIntersecting; upd(); }, { threshold: 0.05 }).observe(formSec);
+  }
+})();
+</script>
+</body>
+</html>
