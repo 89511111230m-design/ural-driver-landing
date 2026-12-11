@@ -170,6 +170,17 @@ footer b{color:#fff;display:block;font-size:16px;margin-bottom:6px}
   .sticky{display:none}
 }
 </style>
+<!-- Yandex.Metrika counter -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+ym(115025235, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115025235" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 
@@ -424,6 +435,11 @@ const MAX_LINK = 'https://max.ru/u/f9LHodD0cOLHgek9lhq63GMicZc2GVUnslL9OxLKlUaR3
 
 (function () {
   document.querySelectorAll('.js-max').forEach(function (a) { a.href = MAX_LINK; });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('.js-max') : null;
+    if (a) { try { ym(115025235, 'reachGoal', 'max_click'); } catch (err) {} }
+  });
 
   // Phone mask +7 (XXX) XXX-XX-XX
   var phone = document.getElementById('f-phone');
@@ -527,6 +543,7 @@ const MAX_LINK = 'https://max.ru/u/f9LHodD0cOLHgek9lhq63GMicZc2GVUnslL9OxLKlUaR3
     document.getElementById('msg-text').textContent = lastMessage;
     form.classList.add('form-hide');
     success.classList.add('show');
+    try { ym(115025235, 'reachGoal', 'form_submit'); } catch (err) {}
     success.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     copyText(lastMessage).then(showCopyResult);
