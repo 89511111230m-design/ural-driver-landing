@@ -106,6 +106,7 @@ input[type=text],input[type=tel],input[type=number]{width:100%;min-height:54px;b
 input:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(249,115,22,.15)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg.seg3{grid-template-columns:1fr 1fr 1fr}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg label{display:flex;align-items:center;justify-content:center;min-height:54px;border:1.5px solid #d3dae5;border-radius:12px;font-weight:600;font-size:16px;cursor:pointer;background:#fff}
 .seg input:checked+label{border-color:var(--orange);background:#fff3ea;color:var(--orange-d)}
@@ -342,10 +343,11 @@ footer b{color:#fff;display:block;font-size:16px;margin-bottom:6px}
             </div>
           </div>
           <div class="field">
-            <span class="lbl">Есть права кат. C?</span>
-            <div class="seg" role="radiogroup" aria-label="Есть права категории C">
-              <input type="radio" name="catc" id="c-yes" value="Да"><label for="c-yes">Да</label>
-              <input type="radio" name="catc" id="c-no" value="Нет"><label for="c-no">Нет</label>
+            <span class="lbl">Какие права у вас есть?</span>
+            <div class="seg seg3" role="radiogroup" aria-label="Какие права у вас есть">
+              <input type="radio" name="catc" id="c-b" value="B"><label for="c-b">B</label>
+              <input type="radio" name="catc" id="c-bc" value="BC"><label for="c-bc">BC</label>
+              <input type="radio" name="catc" id="c-no" value="Нет прав"><label for="c-no">Нет прав</label>
             </div>
           </div>
           <div class="field">
@@ -518,7 +520,7 @@ const MAX_LINK = 'https://max.ru/u/f9LHodD0cOLHgek9lhq63GMicZc2GVUnslL9OxLKlUaR3
       'Телефон: ' + fmtPhone(phone.value),
       'Возраст: ' + age.value.trim(),
       'Город: ' + city.value.trim(),
-      'Права кат. C: ' + (catcEl ? catcEl.value : 'Не указано')
+      'Права: ' + (catcEl ? catcEl.value : 'Не указано')
     ].join('\n');
 
     document.getElementById('app-no').textContent = appNo;
