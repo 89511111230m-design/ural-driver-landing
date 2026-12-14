@@ -134,6 +134,11 @@ input:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(249,115,22,.15)
 .copy-status{font-size:15px;font-weight:600;color:#15803d;margin:10px 0 14px}
 .copy-status.warn{color:#b45309}
 .success .btns{display:grid;gap:10px}
+.sent-note{display:none;font-size:16px;line-height:1.45;margin:0 0 6px}
+.success.sent .sent-note{display:block}
+.success.sent .copy-status,.success.sent .msg-box,.success.sent .btns{display:none}
+.hp-wrap{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.btn[disabled]{opacity:.75;cursor:progress}
 .link-btn{background:none;border:0;color:var(--ink-muted);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;margin-top:12px;min-height:44px}
 
 details{background:#fff;border:1px solid #e5e9f0;border-radius:14px;margin-bottom:10px;overflow:hidden}
@@ -321,7 +326,7 @@ ym(115025235, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     <div class="wrap form-grid">
       <div>
         <h2>Оставьте заявку</h2>
-        <p class="sub">Заполните форму — и отправьте заявку нам в MAX. Работодатель свяжется с вами.</p>
+        <p class="sub">Заполните форму — работодатель свяжется с вами.</p>
         <div class="salary" style="background:var(--bg);border-color:var(--bg)">
           <small>Высокая зарплата</small>
           <b>209 000 ₽ <em>в месяц</em></b>
@@ -332,8 +337,8 @@ ym(115025235, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
       <div class="form-card">
         <form id="lead-form" novalidate>
           <div class="field">
-            <label class="lbl" for="f-name">Имя</label>
-            <input id="f-name" name="name" type="text" autocomplete="given-name" placeholder="Как к вам обращаться">
+            <label class="lbl" for="f-name">ФИО</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Фамилия Имя Отчество">
             <div class="err">Укажите имя</div>
           </div>
           <div class="field">
@@ -368,13 +373,15 @@ ym(115025235, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
             </label>
             <div class="err">Нужно согласие на обработку персональных данных</div>
           </div>
-          <button class="btn btn-primary btn-block" type="submit">Отправить заявку</button>
+          <div class="hp-wrap" aria-hidden="true"><label>Сайт<input type="text" name="website" id="f-site" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Отправить заявку</button>
           <p class="form-foot">После отправки вы получите номер заявки.</p>
         </form>
 
         <div class="success" id="success" aria-live="polite">
           <div class="ok-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
-          <h3>Заявка сформирована</h3>
+          <h3 id="ok-title">Заявка сформирована</h3>
+          <p class="sent-note" id="sent-note">Мы получили вашу заявку и свяжемся с вами по указанному номеру телефона.</p>
           <div class="app-no">
             <small>Ваш номер заявки</small>
             <b id="app-no">ВУ-000000-0000</b>
@@ -432,6 +439,9 @@ ym(115025235, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
 /* ===== НАСТРОЙКА: ссылка на MAX (замените REPLACE_ME) ===== */
 const MAX_LINK = 'https://max.ru/u/f9LHodD0cOLnE8R_NKVPa9dul5gJygbautw5nnL6GirCrP3mrNN4EPv1Y9o';
 /* ========================================================= */
+/* Приём заявок: закрытая очередь (публичный ключ шифрования — не секрет; расшифровать может только компьютер владельца) */
+const LEAD_URL = 'https://ntfy.sh/ural_051ba5a88d8332a424af422f46a91b97';
+const LEAD_PUBKEY = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAySGdvTFmx6voo8vHm6tZWTK67FFg+gr+cqSOwaVtvTnvzbCEYUIgBHfkueWbI5/EOTedUE22qPGnYnPUs/v+GuaNQ8ILfunVrWRO26PSXXsd9ymlii6TEFwGBHrqboNZVm0IDjvThHjJ0UlNeLGSUPxCqDW96yKVWZywHbbLa8wVy5iM8MCaSiWZw7gKdtNGZF7BV9VIR3RWcfhZEXTCnqyzAn8hXKm2DhIl7iYw/E94waviAiScjIGno2pCwqH4EIUErAwoOOrOLB9helvjBJ39HIzDxZ8XbMnY7+2tXnvPaKpb7PBoNhGZELntRSSlPHrkMF4JYAgOSyOfr8CSvQIDAQAB';
 
 (function () {
   document.querySelectorAll('.js-max').forEach(function (a) { a.href = MAX_LINK; });
@@ -495,6 +505,37 @@ const MAX_LINK = 'https://max.ru/u/f9LHodD0cOLnE8R_NKVPa9dul5gJygbautw5nnL6GirCr
     return Promise.resolve(fallbackCopy(text));
   }
 
+  function b64enc(buf) { var a = new Uint8Array(buf), s = ''; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+  function b64dec(str) { var s = atob(str), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a.buffer; }
+
+  // Шифрует заявку в браузере (AES-GCM + RSA-OAEP) и отправляет в закрытую очередь. Успех = сервер принял (HTTP 200).
+  function sendLead(payload) {
+    if (!(window.crypto && window.crypto.subtle && window.fetch && window.Promise && window.TextEncoder)) {
+      return Promise.reject(new Error('no-crypto'));
+    }
+    var subtle = window.crypto.subtle;
+    var iv = window.crypto.getRandomValues(new Uint8Array(12));
+    var data = new TextEncoder().encode(JSON.stringify(payload));
+    var aesKey, cipher;
+    return subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt'])
+      .then(function (k) { aesKey = k; return subtle.encrypt({ name: 'AES-GCM', iv: iv }, k, data); })
+      .then(function (c) { cipher = c; return subtle.exportKey('raw', aesKey); })
+      .then(function (raw) {
+        return subtle.importKey('spki', b64dec(LEAD_PUBKEY), { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt'])
+          .then(function (pk) { return subtle.encrypt({ name: 'RSA-OAEP' }, pk, raw); });
+      })
+      .then(function (wrapped) {
+        var body = JSON.stringify({ k: b64enc(wrapped), i: b64enc(iv), c: b64enc(cipher) });
+        var ctl = window.AbortController ? new AbortController() : null;
+        var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+        return fetch(LEAD_URL, { method: 'POST', body: body, signal: ctl ? ctl.signal : undefined })
+          .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error('http-' + r.status); }, function (e) { clearTimeout(timer); throw e; });
+      });
+  }
+
+  var shownAt = Date.now();
+  var submitBtn = document.getElementById('submit-btn');
+  var okTitle = document.getElementById('ok-title');
   var lastMessage = '';
   var statusEl = document.getElementById('copy-status');
   function showCopyResult(ok) {
@@ -532,7 +573,7 @@ const MAX_LINK = 'https://max.ru/u/f9LHodD0cOLnE8R_NKVPa9dul5gJygbautw5nnL6GirCr
       'Заявка № ' + appNo,
       'Дата и время: ' + fmtDateTime(now),
       'Вакансия: водитель на грузовик «Урал», вахта',
-      'Имя: ' + name.value.trim(),
+      'ФИО: ' + name.value.trim(),
       'Телефон: ' + fmtPhone(phone.value),
       'Возраст: ' + age.value.trim(),
       'Город: ' + city.value.trim(),
@@ -541,12 +582,35 @@ const MAX_LINK = 'https://max.ru/u/f9LHodD0cOLnE8R_NKVPa9dul5gJygbautw5nnL6GirCr
 
     document.getElementById('app-no').textContent = appNo;
     document.getElementById('msg-text').textContent = lastMessage;
-    form.classList.add('form-hide');
-    success.classList.add('show');
-    try { ym(115025235, 'reachGoal', 'form_submit'); } catch (err) {}
-    success.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-    copyText(lastMessage).then(showCopyResult);
+    var payload = {
+      v: 1, n: appNo, name: name.value.trim(), phone: fmtPhone(phone.value), age: age.value.trim(),
+      city: city.value.trim(), cat: (catcEl ? catcEl.value : 'Не указано'),
+      hp: document.getElementById('f-site').value, ft: Date.now() - shownAt
+    };
+    function showSent() {
+      okTitle.textContent = 'Заявка отправлена';
+      success.classList.add('sent');
+      form.classList.add('form-hide');
+      success.classList.add('show');
+      try { ym(115025235, 'reachGoal', 'form_submit'); } catch (err) {}
+      success.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function showFallback() {
+      okTitle.textContent = 'Заявка сформирована';
+      success.classList.remove('sent');
+      form.classList.add('form-hide');
+      success.classList.add('show');
+      success.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      copyText(lastMessage).then(showCopyResult);
+    }
+    function unlock() { submitBtn.disabled = false; submitBtn.textContent = 'Отправить заявку'; }
+
+    if (submitBtn.disabled) return;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Отправляем…';
+    if (payload.hp) { showSent(); unlock(); return; }   // робот заполнил скрытое поле: показываем «успех», ничего не отправляем
+    sendLead(payload).then(function () { showSent(); unlock(); }, function () { showFallback(); unlock(); });
   });
 
   document.getElementById('copy-again').addEventListener('click', function () {
@@ -555,8 +619,10 @@ const MAX_LINK = 'https://max.ru/u/f9LHodD0cOLnE8R_NKVPa9dul5gJygbautw5nnL6GirCr
 
   document.getElementById('new-lead').addEventListener('click', function () {
     form.reset();
+    shownAt = Date.now();
     form.classList.remove('form-hide');
     success.classList.remove('show');
+    success.classList.remove('sent');
     form.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
