@@ -174,6 +174,64 @@ footer b{color:#fff;display:block;font-size:16px;margin-bottom:6px}
   footer{padding-bottom:32px}
   .sticky{display:none}
 }
+
+/* ===== Форма заявки на первом экране ===== */
+.hero .form-card{color:var(--ink)}
+.form-cta{display:flex;align-items:center}
+@media (min-width:760px){
+  .hero{padding:26px 0 30px}
+  .hero-grid{grid-template-columns:minmax(0,1fr) 450px;column-gap:36px;row-gap:0;align-items:start}
+  .hero-grid>div{max-width:none}
+  .hero-head{grid-column:1;grid-row:1}
+  .hero-rest{grid-column:1;grid-row:2}
+  .hero .form-card{grid-column:2;grid-row:1 / span 2;align-self:start}
+  .hero h1{font-size:40px;margin:10px 0 12px}
+  .hero .salary{padding:10px 16px;margin-bottom:12px}
+  .hero .salary b{font-size:40px}
+  .hero .bullets{margin-bottom:14px}
+  .hero .hero-note{margin-top:10px}
+  .hero .form-card{padding:18px 20px}
+  .hero .field{margin-bottom:11px}
+  .hero label.lbl,.hero span.lbl{font-size:14px;margin-bottom:5px}
+  .hero input[type=text],.hero input[type=tel],.hero input[type=number]{min-height:46px;padding:9px 12px;font-size:16px}
+  .hero .seg label{min-height:46px}
+  .hero .btn-block{min-height:52px}
+  .hero .form-foot{margin-top:8px}
+}
+@media (max-width:759px){
+  .hero{padding:10px 0 0}
+  .hero-grid{gap:10px}
+  .hero .tag{padding:4px 10px;font-size:12px}
+  .hero h1{font-size:23px;line-height:1.14;margin:6px 0 8px}
+  .hero-head .salary{display:block;padding:7px 12px;margin-bottom:0;border-radius:14px}
+  .hero-head .salary small{display:inline;font-size:12px;margin-right:8px}
+  .hero-head .salary b{display:inline;font-size:25px}
+  .hero-head .salary b em{font-size:14px}
+  .hero-head .salary .plus{margin-top:1px;font-size:13px}
+  .hero .form-card{padding:12px 12px 10px;border-radius:16px}
+  .hero .field{margin-bottom:8px}
+  .hero .two{gap:8px}
+  .hero label.lbl,.hero span.lbl{font-size:13px;margin-bottom:3px}
+  .hero input[type=text],.hero input[type=tel],.hero input[type=number]{min-height:44px;padding:8px 10px;font-size:16px}
+  .hero .seg{gap:6px}
+  .hero .seg label{min-height:44px;font-size:15px}
+  .hero .check{gap:10px;font-size:12.5px;line-height:1.3}
+  .hero .check input{width:22px;height:22px}
+  .hero .btn-block{min-height:48px;font-size:17px;padding:10px 16px}
+  .hero .form-foot{margin-top:6px;font-size:12px}
+  .hero .hero-bg{margin-top:6px}
+}
+@media (max-width:359px){
+  .hero h1{font-size:21px}
+}
+@media (max-width:759px) and (max-height:740px){
+  .hero{padding-top:6px}
+  .hero-grid{gap:8px}
+  .hero h1{margin:4px 0 6px}
+  .hero .form-card{padding:7px 12px 2px}
+  .hero .field{margin-bottom:6px}
+  .hero .form-foot{margin-top:5px}
+}
 </style>
 <!-- Yandex.Metrika counter -->
 <script>
@@ -205,7 +263,7 @@ ym(115025235, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
   <!-- HERO -->
   <section class="hero">
     <div class="wrap hero-grid">
-      <div>
+      <div class="hero-head">
         <span class="tag"><i></i>Открыт набор водителей</span>
         <h1>Водитель на грузовик <span>«Урал»</span> — работа вахтой</h1>
         <div class="salary">
@@ -213,6 +271,74 @@ ym(115025235, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
           <b>209 000 ₽ <em>в месяц</em></b>
           <span class="plus">+ командировочные сверх зарплаты</span>
         </div>
+      </div>
+      <!-- FORM (перенесена на первый экран) -->
+      <div class="form-card" id="form">
+        <form id="lead-form" novalidate>
+          <div class="field">
+            <label class="lbl" for="f-name">ФИО</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Фамилия Имя Отчество">
+            <div class="err">Укажите имя</div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="f-phone">Телефон</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+            <div class="err">Укажите номер телефона полностью</div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label class="lbl" for="f-age">Возраст</label>
+              <input id="f-age" name="age" type="number" inputmode="numeric" min="16" max="99" placeholder="Например, 35">
+              <div class="err">Укажите возраст</div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="f-city">Город</label>
+              <input id="f-city" name="city" type="text" autocomplete="address-level2" placeholder="Ваш город">
+              <div class="err">Укажите город</div>
+            </div>
+          </div>
+          <div class="field">
+            <span class="lbl">Какие права у вас есть?</span>
+            <div class="seg seg3" role="radiogroup" aria-label="Какие права у вас есть">
+              <input type="radio" name="catc" id="c-b" value="B"><label for="c-b">B</label>
+              <input type="radio" name="catc" id="c-bc" value="BC"><label for="c-bc">BC</label>
+              <input type="radio" name="catc" id="c-no" value="Нет прав"><label for="c-no">Нет прав</label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="check" id="consent-wrap">
+              <input type="checkbox" id="f-consent" name="consent">
+              <span>Я согласен(на) на обработку персональных данных и на передачу заявки работодателю.</span>
+            </label>
+            <div class="err">Нужно согласие на обработку персональных данных</div>
+          </div>
+          <div class="hp-wrap" aria-hidden="true"><label>Сайт<input type="text" name="website" id="f-site" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Отправить заявку</button>
+          <p class="form-foot">После отправки вы получите номер заявки.</p>
+        </form>
+
+        <div class="success" id="success" aria-live="polite">
+          <div class="ok-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+          <h3 id="ok-title">Заявка сформирована</h3>
+          <p class="sent-note" id="sent-note">Мы получили вашу заявку и свяжемся с вами по указанному номеру телефона.</p>
+          <div class="app-no">
+            <small>Ваш номер заявки</small>
+            <b id="app-no">ВУ-000000-0000</b>
+            <p>Назовите его при звонке работодателю.</p>
+          </div>
+          <p class="copy-status" id="copy-status"></p>
+          <div class="msg-box">
+            <small>Текст заявки для MAX:</small>
+            <pre id="msg-text"></pre>
+          </div>
+          <div class="btns">
+            <a class="btn btn-primary js-max" id="go-max" href="https://max.ru/u/f9LHodD0cOLnE8R_NKVPa9dul5gJygbautw5nnL6GirCrP3mrNN4EPv1Y9o" target="_blank" rel="noopener">Открыть MAX и отправить заявку</a>
+            <button class="btn btn-dark" type="button" id="copy-again">Скопировать заявку ещё раз</button>
+          </div>
+          <button class="link-btn" type="button" id="new-lead">Заполнить новую заявку</button>
+        </div>
+      </div>
+      <div class="hero-rest">
     <div class="hero-bg" aria-hidden="true">
       <picture>
         <source type="image/webp" srcset="img/hero-800.webp 800w, img/hero.webp 1280w" sizes="100vw">
@@ -322,7 +448,7 @@ ym(115025235, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
   </section>
 
   <!-- FORM -->
-  <section id="form" class="form-sec">
+  <section class="form-sec">
     <div class="wrap form-grid">
       <div>
         <h2>Оставьте заявку</h2>
@@ -334,70 +460,8 @@ ym(115025235, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
         </div>
       </div>
 
-      <div class="form-card">
-        <form id="lead-form" novalidate>
-          <div class="field">
-            <label class="lbl" for="f-name">ФИО</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Фамилия Имя Отчество">
-            <div class="err">Укажите имя</div>
-          </div>
-          <div class="field">
-            <label class="lbl" for="f-phone">Телефон</label>
-            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
-            <div class="err">Укажите номер телефона полностью</div>
-          </div>
-          <div class="two">
-            <div class="field">
-              <label class="lbl" for="f-age">Возраст</label>
-              <input id="f-age" name="age" type="number" inputmode="numeric" min="16" max="99" placeholder="Например, 35">
-              <div class="err">Укажите возраст</div>
-            </div>
-            <div class="field">
-              <label class="lbl" for="f-city">Город</label>
-              <input id="f-city" name="city" type="text" autocomplete="address-level2" placeholder="Ваш город">
-              <div class="err">Укажите город</div>
-            </div>
-          </div>
-          <div class="field">
-            <span class="lbl">Какие права у вас есть?</span>
-            <div class="seg seg3" role="radiogroup" aria-label="Какие права у вас есть">
-              <input type="radio" name="catc" id="c-b" value="B"><label for="c-b">B</label>
-              <input type="radio" name="catc" id="c-bc" value="BC"><label for="c-bc">BC</label>
-              <input type="radio" name="catc" id="c-no" value="Нет прав"><label for="c-no">Нет прав</label>
-            </div>
-          </div>
-          <div class="field">
-            <label class="check" id="consent-wrap">
-              <input type="checkbox" id="f-consent" name="consent">
-              <span>Я согласен(на) на обработку персональных данных и на передачу заявки работодателю.</span>
-            </label>
-            <div class="err">Нужно согласие на обработку персональных данных</div>
-          </div>
-          <div class="hp-wrap" aria-hidden="true"><label>Сайт<input type="text" name="website" id="f-site" tabindex="-1" autocomplete="off"></label></div>
-          <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Отправить заявку</button>
-          <p class="form-foot">После отправки вы получите номер заявки.</p>
-        </form>
-
-        <div class="success" id="success" aria-live="polite">
-          <div class="ok-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
-          <h3 id="ok-title">Заявка сформирована</h3>
-          <p class="sent-note" id="sent-note">Мы получили вашу заявку и свяжемся с вами по указанному номеру телефона.</p>
-          <div class="app-no">
-            <small>Ваш номер заявки</small>
-            <b id="app-no">ВУ-000000-0000</b>
-            <p>Назовите его при звонке работодателю.</p>
-          </div>
-          <p class="copy-status" id="copy-status"></p>
-          <div class="msg-box">
-            <small>Текст заявки для MAX:</small>
-            <pre id="msg-text"></pre>
-          </div>
-          <div class="btns">
-            <a class="btn btn-primary js-max" id="go-max" href="https://max.ru/u/f9LHodD0cOLnE8R_NKVPa9dul5gJygbautw5nnL6GirCrP3mrNN4EPv1Y9o" target="_blank" rel="noopener">Открыть MAX и отправить заявку</a>
-            <button class="btn btn-dark" type="button" id="copy-again">Скопировать заявку ещё раз</button>
-          </div>
-          <button class="link-btn" type="button" id="new-lead">Заполнить новую заявку</button>
-        </div>
+      <div class="form-cta">
+        <a class="btn btn-primary" href="#form">Оставить заявку</a>
       </div>
     </div>
   </section>
